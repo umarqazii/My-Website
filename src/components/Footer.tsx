@@ -1,18 +1,17 @@
-import React from 'react';
-import { Heart } from 'lucide-react';
+import { ArrowUp, Github, Linkedin } from 'lucide-react';
+import { profile } from '../profile';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="py-8 bg-background border-t border-white/5">
-      <div className="container mx-auto px-6 text-center">
-        <p className="text-gray-500 flex items-center justify-center gap-2 text-sm">
-          © {new Date().getFullYear()} Umar Qazi. Built with 
-          <Heart className="w-4 h-4 text-red-500 fill-red-500" /> 
-           using React & Tailwind CSS.
-        </p>
+    <footer className="site-footer">
+      <div className="shell footer-inner">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <div className="footer-links">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={17} aria-hidden="true" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={17} aria-hidden="true" /></a>
+          <a href="#home">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
+        </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

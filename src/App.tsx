@@ -1,26 +1,24 @@
-import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-function Home() {
+export default function App() {
   return (
-    <div className="bg-background text-text min-h-screen">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Contact />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default Home;

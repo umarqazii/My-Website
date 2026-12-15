@@ -1,145 +1,85 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import { FormEvent, useState } from 'react';
+import { ArrowUpRight, Mail, Phone, Send } from 'lucide-react';
+import { profile } from '../profile';
 
-const Contact = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+type Status = 'idle' | 'sending' | 'success' | 'error';
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+export default function Contact() {
+  const [status, setStatus] = useState<Status>('idle');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending') return;
+
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
     setStatus('sending');
 
     try {
       const response = await fetch('https://formspree.io/f/mojjvlqb', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
       });
 
-      if (response.ok) {
-        setStatus('success');
-        setForm({ name: '', email: '', message: '' });
-      } else {
+      if (!response.ok) {
         setStatus('error');
+        return;
       }
-    } catch (err) {
+
+      form.reset();
+      setStatus('success');
+    } catch {
       setStatus('error');
     }
-  };
+  }
 
   return (
-    <section id="contact" className="py-20 bg-surface relative overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
-      
-      <div className="container mx-auto px-6 relative z-10 max-w-6xl">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-12 items-center"
-        >
-          <div>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6 text-white">Let's work together.</h2>
-            <p className="text-gray-400 text-lg mb-8 leading-relaxed">
-              I'm currently available for new projects and opportunities. 
-              Whether you have a question or just want to say hi, I'll try my best to get back to you!
-            </p>
-            
-            <div className="space-y-6">
-              <div className="flex items-center gap-4 text-gray-300">
-                <div className="p-3 bg-white/5 rounded-lg text-primary">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Email</h4>
-                  <p>umarqazii983@gmail.com</p>
-                </div>
+    <section id="contact" className="section contact-section" aria-labelledby="contact-title">
+      <div className="shell contact-inner">
+        <div className="section-head contact-copy">
+          <h2 id="contact-title">Let’s talk<span className="accent">.</span></h2>
+          <p>Have a project in mind or want to discuss a role? Send me a message.</p>
+          <address className="contact-links">
+            <a href={`mailto:${profile.email}`}>
+              <Mail size={18} aria-hidden="true" /> {profile.email}
+            </a>
+            <a href={`tel:${profile.telephone}`}>
+              <Phone size={17} aria-hidden="true" /> {profile.phone}
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </address>
+        </div>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <fieldset disabled={status === 'sending'} aria-label="Message details">
+            <div className="contact-fields">
+              <div className="form-field">
+                <label htmlFor="contact-name">Name</label>
+                <input id="contact-name" name="name" autoComplete="name" required />
               </div>
-              
-              <div className="flex items-center gap-4 text-gray-300">
-                <div className="p-3 bg-white/5 rounded-lg text-secondary">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Phone</h4>
-                  <p>+92 3060253822</p>
-                </div>
+              <div className="form-field">
+                <label htmlFor="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autoComplete="email" required />
               </div>
-              
-              <div className="flex items-center gap-4 text-gray-300">
-                <div className="p-3 bg-white/5 rounded-lg text-accent">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Location</h4>
-                  <p>Islamabad</p>
-                </div>
+              <div className="form-field message-field">
+                <label htmlFor="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows={4} required />
               </div>
             </div>
+            <button className="button button-primary" type="submit">
+              {status === 'sending' ? 'Sending…' : 'Send message'} <Send size={16} aria-hidden="true" />
+            </button>
+          </fieldset>
+          <div className="form-status" role="status">
+            {status === 'success' && <p>Thanks. Your message was sent.</p>}
+            {status === 'error' && (
+              <p className="form-error">Your message couldn’t be sent. Try again or <a href={`mailto:${profile.email}`}>email me directly</a>.</p>
+            )}
           </div>
-
-          <form 
-            className="bg-background/50 p-8 rounded-2xl border border-white/5 shadow-xl"
-            onSubmit={handleSubmit}
-          >
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-400 mb-2">Name</label>
-                <input 
-                  type="text" 
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  className="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"
-                  placeholder="Full Name"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-400 mb-2">Email</label>
-                <input 
-                  type="email" 
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  className="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"
-                  placeholder="Email Address"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-400 mb-2">Message</label>
-                <textarea 
-                  name="message"
-                  rows={4}
-                  value={form.message}
-                  onChange={handleChange}
-                  className="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors resize-none"
-                  placeholder="Your message..."
-                  required
-                />
-              </div>
-
-              <button 
-                className="w-full py-4 bg-primary hover:bg-indigo-600 text-white font-bold rounded-lg transition-all flex items-center justify-center gap-2"
-                disabled={status === 'sending'}
-              >
-                {status === 'sending' ? 'Sending...' : 'Send Message'} <Send className="w-4 h-4" />
-              </button>
-
-              {status === 'success' && <p className="text-green-500 mt-2">Message sent successfully!</p>}
-              {status === 'error' && <p className="text-red-500 mt-2">Something went wrong. Try again.</p>}
-            </div>
-          </form>
-        </motion.div>
+        </form>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

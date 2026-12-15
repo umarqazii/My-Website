@@ -1,6 +1,6 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
-import dpimg from '../assets/dp1.jpg';
+import dpimg from '../assets/DP.png';
 const Home = () => {
   return (
     <>

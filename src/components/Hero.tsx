@@ -1,84 +1,38 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-scroll';
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDownRight, Github, Linkedin, MapPin } from 'lucide-react';
+import portrait from '../assets/DP.png';
+import { profile } from '../profile';
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Background Gradients */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.span 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 text-primary text-sm font-medium mb-6 backdrop-blur-sm"
-          >
-            Software Developer & Full Stack Engineer
-          </motion.span>
-          
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="text-5xl md:text-7xl font-display font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400"
-          >
-            Building digital experiences that matter.
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-lg md:text-xl text-muted mb-10 max-w-2xl mx-auto leading-relaxed"
-          >
-            I specialize in Flutter for mobile and the MERN stack for web. 
-            Turning complex problems into elegant, scalable solutions.
-          </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Link to="projects" smooth={true} duration={500} offset={-70} className="w-full sm:w-auto px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              View My Work <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to="contact" smooth={true} duration={500} offset={-70} className="w-full sm:w-auto px-8 py-3 bg-white/5 border border-white/10 text-white font-semibold rounded-full hover:bg-white/10 transition-all cursor-pointer backdrop-blur-sm">
-              Contact Me
-            </Link>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="mt-16 flex justify-center gap-6"
-          >
-            <SocialLink href="https://github.com/umarqazii" icon={<Github />} />
-            <SocialLink href="https://www.linkedin.com/in/umarqazii/" icon={<Linkedin />} />
-            <SocialLink href="mailto:umarqazii983@gmail.com" icon={<Mail />} />
-          </motion.div>
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="shell hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow identity"><span aria-hidden="true" />{profile.fullName}</p>
+          <h1 id="hero-title">I build apps for <em>mobile &amp; web.</em></h1>
+          <p className="hero-description">
+            I’m a Flutter and full-stack developer building patient-facing apps,
+            commerce tools, and the systems behind them. My experience includes work with{' '}
+            <a className="hero-experience-link" href="#amex-ksa">Amex KSA</a>.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              Explore my work <ArrowDownRight size={18} aria-hidden="true" />
+            </a>
+            <a className="icon-link" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
+              <Github size={19} aria-hidden="true" />
+            </a>
+            <a className="icon-link" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+              <Linkedin size={19} aria-hidden="true" />
+            </a>
+          </div>
         </div>
+        <figure className="portrait">
+          <div className="portrait-frame">
+            <img src={portrait} alt={profile.fullName} width={957} height={929} />
+          </div>
+          <figcaption><MapPin size={14} aria-hidden="true" />{profile.location}</figcaption>
+        </figure>
       </div>
     </section>
   );
-};
-
-const SocialLink = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
-  <a 
-    href={href} 
-    target="_blank" 
-    rel="noopener noreferrer"
-    className="p-3 bg-white/5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-all border border-white/5 hover:border-white/20"
-  >
-    {icon}
-  </a>
-);
-
-export default Hero;
+}
